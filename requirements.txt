@@ -1,0 +1,21 @@
+# Requirements for the region-based CLIP pipeline
+# Install with: pip install -r requirements.txt
+
+# Core ML / CLIP
+torch
+torchvision
+torchaudio
+transformers
+
+# Computer vision
+opencv-contrib-python
+opencv-python
+
+# Utilities
+Pillow
+numpy
+matplotlib
+tqdm
+
+# Optional / evaluation
+torchvision
