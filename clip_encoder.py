@@ -16,6 +16,14 @@ class CLIPEncoder:
 
         with torch.no_grad():
             text_features = self.model.get_text_features(**inputs)
+            
+        if not isinstance(text_features, torch.Tensor):
+            if hasattr(text_features, "text_embeds"):
+                text_features = text_features.text_embeds
+            elif hasattr(text_features, "pooler_output"):
+                text_features = text_features.pooler_output
+            else:
+                text_features = text_features[0]
 
         text_features = text_features / text_features.norm(dim=-1, keepdim=True)
         return text_features
@@ -52,6 +60,14 @@ class CLIPEncoder:
 
         with torch.no_grad():
             image_features = self.model.get_image_features(**inputs)
+            
+        if not isinstance(image_features, torch.Tensor):
+            if hasattr(image_features, "image_embeds"):
+                image_features = image_features.image_embeds
+            elif hasattr(image_features, "pooler_output"):
+                image_features = image_features.pooler_output
+            else:
+                image_features = image_features[0]
 
         image_features = image_features / image_features.norm(dim=-1, keepdim=True)
         return image_features
